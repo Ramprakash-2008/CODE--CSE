@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Watermark</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-box">
+        <h2>Remove Watermark</h2>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul>
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <label>Upload Video File:</label><br>
+            <input type="file" name="video_file" accept="video/*"><br><br>
+
+            <label>Or Paste Video URL (e.g. YouTube):</label><br>
+            <input type="url" name="video_url" placeholder="https://..." style="width: 100%;"><br><br>
+
+            <label>Watermark Coordinates (x,y,width,height):</label><br>
+            <input type="text" name="coords" placeholder="e.g. 100,50,150,70" required><br><br>
+
+            <button type="submit">Remove Watermark</button>
+        </form>
+
+        <br><a href="/downloader">Back to Tools</a> | <a href="/logout">Logout</a>
+    </div>
+    <!-- Loading Spinner Overlay -->
+<div id="loading" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+">
+  <div style="border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 70px; height: 70px; animation: spin 1s linear infinite;"></div>
+  <p style="color: white; margin-top: 15px; font-size: 18px;">Processing... Please wait</p>
+</div>
+
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<script>
+  // Show loader on any form submit
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Show loader on any download button
+  document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Hide loader after page load (optional, if redirected back after download)
+  window.addEventListener("load", () => {
+    document.getElementById("loading").style.display = "none";
+  });
+</script>
+</body>
+</html>

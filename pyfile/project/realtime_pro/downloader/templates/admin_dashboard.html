@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, Admin!</p>
+
+        <div class="button-container">
+            <a href="/registered-users" class="button">View Registered Users</a>
+            <a href="/download-history" class="button">View Download History</a>
+            <a href="/login-logs" class="button">View Login Logs</a>
+        </div>
+
+        <form method="POST" action="/logout">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</body>
+</html>

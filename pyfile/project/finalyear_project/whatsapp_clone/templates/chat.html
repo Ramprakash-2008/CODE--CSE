@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+    <style>
+        body { font-family: Arial; display: flex; }
+        #sender-list { width: 25%; border-right: 1px solid #ccc; padding: 10px; }
+        #chat-box { width: 75%; padding: 10px; }
+        #messages { height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 5px; }
+        textarea { width: 100%; height: 50px; margin-top: 5px; }
+        #emoji-bar { font-size: 22px; margin: 5px 0; user-select: none; cursor: pointer; }
+        #emoji-bar span { padding: 4px; }
+    </style>
+</head>
+<body>
+<div id="sender-list">
+    <h3>Welcome, {{ username }}</h3>
+    <a href="/logout">Logout</a> | 
+    <a href="/group">+ Group</a> | 
+    <a href="/group/add">Add to Group</a>
+    <hr>
+    <div id="senders">Loading users...</div>
+</div>
+
+<div id="chat-box">
+    <div id="members" style="font-size: small; color: gray;"></div>
+    <div id="messages">Select a user to see messages.</div>
+    <div id="typing-status" style="font-size: small; color: gray;"></div>
+    <div id="emoji-bar">😀 😍 😂 🤔 😢 😎 🙄 🎉 ❤️ 🔥 👍 👎 🙌 🐍 🚀 💡</div>
+    <form onsubmit="sendMessage(event)">
+        <textarea id="message" placeholder="Type your message here..."></textarea>
+        <input type="file" id="fileInput">
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+let selectedUser = "", allMessages = {};
+
+function fetchAllUsers() {
+  fetch("/api/users").then(res => res.json()).then(users => {
+    let html = "<b>All Users:</b><br>";
+    users.forEach(user => {
+      html += `<button onclick="showChatWith('${user}')" id="btn-${user}">${user}</button><br>`;
+    });
+    document.getElementById("senders").innerHTML = html;
+  });
+}
+
+function fetchMessages() {
+  fetch("/api/receive").then(res => res.json()).then(data => {
+    allMessages = data;
+    if (Object.keys(data).length === 0) {
+      fetchAllUsers(); // fallback to show users if no chat history
+      return;
+    }
+
+    let html = "";
+    for (let user in data) {
+      html += `<button onclick="showChatWith('${user}')" id="btn-${user}">${user}</button><br>`;
+    }
+    document.getElementById("senders").innerHTML = html;
+
+    if (selectedUser) showChatWith(selectedUser);
+  });
+}
+setInterval(fetchMessages, 2000);
+fetchMessages();
+
+function showChatWith(username) {
+  selectedUser = username;
+  document.querySelectorAll("#sender-list button").forEach(btn => btn.style.background = "#fff");
+  const selectedBtn = document.getElementById("btn-" + username);
+  if (selectedBtn) selectedBtn.style.background = "#d0f0ff";
+
+  const messagesDiv = document.getElementById("messages");
+  messagesDiv.innerHTML = "";
+  const msgs = allMessages[username] || [];
+
+  msgs.forEach(msg => {
+    let line = `<div><strong>${msg.sender}</strong>: `;
+    line += msg.type === "text" ? msg.content :
+            `<a href="/media/${msg.content}" target="_blank">${msg.content}</a>`;
+    const time = new Date(msg.timestamp).toLocaleString();
+    line += ` <small style="float:right;color:gray;">${time}</small></div>`;
+    messagesDiv.innerHTML += line;
+  });
+
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  document.getElementById("message").focus();
+
+  fetch("/api/group-members/" + username)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("members").innerText =
+        data.length ? "👥 Group Members: " + data.join(", ") : "";
+    });
+}
+
+function sendMessage(e) {
+  e.preventDefault();
+  const msg = document.getElementById("message").value.trim();
+  const fileInput = document.getElementById("fileInput");
+
+  if (msg && selectedUser) {
+    fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ receiver: selectedUser, content: msg, type: "text", receiver_type: "user" })
+    });
+    document.getElementById("message").value = "";
+  }
+
+  if (fileInput.files.length > 0 && selectedUser) {
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+    formData.append("receiver", selectedUser);
+    formData.append("receiver_type", "user");
+    fetch("/api/upload", { method: "POST", body: formData });
+    fileInput.value = "";
+  }
+}
+
+document.querySelectorAll("#emoji-bar").forEach(bar => {
+  bar.innerHTML = bar.innerText.split(" ").map(e => `<span>${e}</span>`).join(" ");
+  bar.addEventListener("click", function (e) {
+    if (e.target.tagName === "SPAN") {
+      const emoji = e.target.innerText;
+      const textarea = document.getElementById("message");
+      textarea.value += emoji;
+      textarea.focus();
+    }
+  });
+});
+
+document.getElementById("message").addEventListener("input", () => {
+  if (!selectedUser) return;
+  fetch("/api/typing", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ receiver: selectedUser, receiver_type: "user", is_typing: 1 })
+  });
+  clearTimeout(window.typingTimer);
+  window.typingTimer = setTimeout(() => {
+    fetch("/api/typing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ receiver: selectedUser, receiver_type: "user", is_typing: 0 })
+    });
+  }, 1500);
+});
+
+function checkTyping() {
+  if (!selectedUser) return;
+  fetch("/api/typing/" + selectedUser)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("typing-status").innerText = data.length ? `📝 ${data.join(", ")} is typing...` : "";
+    });
+  setTimeout(checkTyping, 1500);
+}
+checkTyping();
+</script>
+</body>
+</html>

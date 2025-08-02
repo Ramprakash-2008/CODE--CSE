@@ -1,0 +1,82 @@
+<?xml version="1.0" ?>
+<root>
+  <front>
+    <list>
+      <list1>
+<item1><p>Acknowledgments<pg>viii</pg></p></item1>
+      </list1>
+    </list>
+  </front>
+  <main>
+    <list>
+      <list1>
+        <list2>
+<item2><p><enumerator>1.</enumerator>Prologue<pg>1</pg></p></item2>
+<item2><p><enumerator>2.</enumerator>What is the Measurement Problem?<pg>3</pg></p></item2>
+<item2><p><enumerator>2.1</enumerator>Quantum Mechanics<pg>3</pg></p><list3><item3><p><enumerator>2.1.1</enumerator>Mixed States and Density Matrices<pg>5</pg></p></item3>
+<item3><p><enumerator>2.1.2</enumerator>Measurements<pg>5</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>2.2</enumerator>History<pg>7</pg></p><list3><item3><p><enumerator>2.2.1</enumerator>Decoherence<pg>9</pg></p></item3>
+<item3><p><enumerator>2.2.2</enumerator>Extended Wigner’s Friend Experiments<pg>10</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>2.3</enumerator>Measurement<pg>11</pg></p></item2>
+<item2><p><enumerator>2.4</enumerator>The Measurement Problem<pg>14</pg></p><list3><item3><p><enumerator>2.4.1</enumerator>Contextuality<pg>16</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>2.5</enumerator>Scientific Knowledge<pg>17</pg></p></item2>
+<item2><p><enumerator>2.6</enumerator>Theories, Accounts of Reality, and Package Deals<pg>18</pg></p></item2>
+<item2><p><enumerator>2.7</enumerator>Looking Forward<pg>20</pg></p></item2>
+<item2><p><enumerator>3.</enumerator>Some Solutions<pg>21</pg></p></item2>
+<item2><p><enumerator>3.1</enumerator>The Everett Interpretation<pg>22</pg></p></item2>
+<item2><p><enumerator>3.2</enumerator>Observer-Relative Interpretations<pg>25</pg></p></item2>
+<item2><p><enumerator>3.3</enumerator>Consistent Histories<pg>30</pg></p></item2>
+<item2><p><enumerator>3.4</enumerator>Beyond Quantum Mechanics<pg>33</pg></p></item2>
+<item2><p><enumerator>4.</enumerator>The Epistemology of Measurement<pg>38</pg></p></item2>
+<item2><p><enumerator>4.1</enumerator>Confirmation<pg>41</pg></p></item2>
+<item2><p><enumerator>4.2</enumerator>Measurement<pg>44</pg></p></item2>
+<item2><p><enumerator>4.3</enumerator>Bootstrapping<pg>49</pg></p></item2>
+<item2><p><enumerator>4.4</enumerator>No-Lose Investigations<pg>52</pg></p></item2>
+<item2><p><enumerator>4.5</enumerator>A Priori Assumptions versus Coherent Sets of Beliefs<pg>54</pg></p></item2>
+<item2><p><enumerator>5.</enumerator>Strategy<pg>56</pg></p></item2>
+<item2><p><enumerator>5.1</enumerator>Other Formulations of the Measurement Problem<pg>60</pg></p></item2>
+<item2><p><enumerator>5.2</enumerator>Interpreting Quantum Mechanics<pg>64</pg></p></item2>
+<item2><p><enumerator>5.3</enumerator>Epistemology and Reality<pg>65</pg></p></item2>
+<item2><p><enumerator>6.</enumerator>The Everett Interpretation<pg>68</pg></p></item2>
+<item2><p><enumerator>6.1</enumerator>Task One: Learning From Measurement Outcomes<pg>68</pg></p></item2>
+<item2><p><enumerator>6.2</enumerator>Task Two: The Everettian Statistical Assumption<pg>75</pg></p><list3><item3><p><enumerator>6.2.1</enumerator>Arguments of the First Kind: Decision Theory<pg>78</pg></p></item3>
+<item3><p><enumerator>6.2.2</enumerator>Arguments of the Second Kind: Principles for Self-Locating Credences<pg>85</pg></p></item3>
+<item3><p><enumerator>6.2.3</enumerator>Arguments of the Third Kind: Branch Counting and Measures of Existence<pg>90</pg></p><list4><item4><p><enumerator>6.2.3.1</enumerator>Someting<pg>456</pg></p></item4>
+                </list4>
+              </item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>6.3</enumerator>Finding the Right Assumptions<pg>93</pg></p></item2>
+<item2><p><enumerator>7.</enumerator>No Worse Off<pg>95</pg></p></item2>
+<item2><p><enumerator>7.1</enumerator>Objective Chance<pg>95</pg></p></item2>
+<item2><p><enumerator>7.2</enumerator>Boltzmann Brains<pg>100</pg></p></item2>
+<item2><p><enumerator>7.3</enumerator>Other Multiverse Theories<pg>103</pg></p><list3><item3><p><enumerator>7.3.1</enumerator>Diverging Everettian Worlds<pg>109</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>7.4</enumerator>Induction<pg>111</pg></p><list3><item3><p><enumerator>7.4.1</enumerator>Induction II<pg>114</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>8.</enumerator>Bayesianism<pg>117</pg></p></item2>
+<item2><p><enumerator>8.1</enumerator>Bayesian Updating and Everett<pg>118</pg></p><list3><item3><p><enumerator>8.1.1</enumerator>Beyond Bayesian Updating<pg>122</pg></p></item3>
+            </list3>
+          </item2>
+<item2><p><enumerator>8.2</enumerator>Probabilistic Consistency and QBism<pg>127</pg></p></item2>
+        </list2>
+      </list1>
+    </list>
+  </main>
+  <back>
+    <list>
+      <list1>
+<item1><p>Bibliography<pg>239</pg></p></item1>
+<item1><p>Index<pg>256</pg></p></item1>
+      </list1>
+    </list>
+  </back>
+</root>

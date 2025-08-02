@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trim Video</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-box">
+        <h2>Trim Video</h2>
+        
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <label>Select Local Video File:</label><br>
+            <input type="file" name="video"><br><br>
+
+            <label>Or Enter YouTube/Online URL:</label><br>
+            <input type="text" name="url"><br><br>
+
+            <label>Start Time (in seconds):</label><br>
+            <input type="number" name="start" required><br><br>
+
+            <label>End Time (in seconds):</label><br>
+            <input type="number" name="end" required><br><br>
+
+            <button type="submit">Trim</button>
+        </form>
+
+        {% if trimmed_video %}
+            <p>Trimming completed! Download your video below:</p>
+            <form method="POST" action="/final_download">
+                <input type="hidden" name="file_path" value="{{ trimmed_video }}">
+                <button type="submit">Download Trimmed Video</button>
+            </form>
+        {% endif %}
+
+        <br><a href="/downloader">Back to Tools</a><br><br>
+        <a href="/logout">Logout</a>
+    </div>
+    <!-- Loading Spinner Overlay -->
+<div id="loading" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+">
+  <div style="border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 70px; height: 70px; animation: spin 1s linear infinite;"></div>
+  <p style="color: white; margin-top: 15px; font-size: 18px;">Processing... Please wait</p>
+</div>
+
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<script>
+  // Show loader on any form submit
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Show loader on any download button
+  document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Hide loader after page load (optional, if redirected back after download)
+  window.addEventListener("load", () => {
+    document.getElementById("loading").style.display = "none";
+  });
+</script>
+</body>
+</html>

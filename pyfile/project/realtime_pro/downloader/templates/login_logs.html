@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Logs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>User Login & Logout Logs</h2>
+
+        {% if logs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                    <th>IP Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in logs %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No login logs found.</p>
+        {% endif %}
+
+        <a href="/admin-dashboard" class="button">Back to Dashboard</a>
+        <a href="/download-login-logs" class="button">Download CSV</a>
+    </div>
+    <!-- Loading Spinner Overlay -->
+<div id="loading" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+">
+  <div style="border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 70px; height: 70px; animation: spin 1s linear infinite;"></div>
+  <p style="color: white; margin-top: 15px; font-size: 18px;">Processing... Please wait</p>
+</div>
+
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<script>
+  // Show loader on any form submit
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Show loader on any download button
+  document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("loading").style.display = "flex";
+    });
+  });
+
+  // Hide loader after page load (optional, if redirected back after download)
+  window.addEventListener("load", () => {
+    document.getElementById("loading").style.display = "none";
+  });
+</script>
+</body>
+</html>

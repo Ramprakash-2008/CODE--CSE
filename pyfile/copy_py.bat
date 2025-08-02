@@ -1,0 +1,1 @@
+start "" "C:\Users\ADMIN\AppData\Local\Programs\Python\Python310\python.exe" "C:\Users\ADMIN\Documents\pyfile\code_py.py"

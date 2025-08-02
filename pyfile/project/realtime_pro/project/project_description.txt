@@ -1,0 +1,55 @@
+PROJECT : YOUTUBE DOWNLOADER WITH MULTI TOOLS 
+
+LOGIN LOGIC:
+* When user enter the website shows the login page 
+with the username and password filler column to be 
+entered by user then login button is clicked .
+	#note : if the user is new , they can also register
+by the button below login button register button is there.
+ @ after the user registered successfully they are shown 
+you are successfully registered , with back to login button .
+
+* the user who logined goes to /home route where they see two button 
+tools and youtube video buttons ,if  they click youtube video button 
+then  where they can see url search bar with search button if they paste youtube link
+and press search button , then it shows the result of the video link
+as audio column and video column separate with their quality and mb 
+also shown the video preview so that the user can confirm b efore downloading.
+and each button near this audio and video column is donwload button .
+
+CORE LOGIC:
+*when user press the download button near respective audio or video quality with its mb
+then it pop up the message with certain buttons namely,
+	1. download original video : this download video and ask the location to be 
+stored as dynamically.
+	2> trim : this offer user to trim the video by two methods ;
+		2.1. : this method is like manually typing the start and end point which is there 
+in the trim route once you trimmed then save button will be there then if you press save then
+it show the button download trimmed video then again askk you the location to be stored
+this page also contains the logout so that after down load useer cna logout .
+i need the back to tools options so that i can also work with the other tools.
+		2.2: i provide me the start drag and stop drag button in video playbar so that by
+adjusting it , i can trim and save and download is same as in 2.1.;
+	3.convert : i can here convert the formmat of video by mp4 to mkv , and etc.
+	4.slowdown: it offer user to control the speed of the vidoe by increasing it speed in checkbx and click generate
+button , then it will generate the vidoe with download button and save with donwlaod logic
+	5. watermark remover it ask user to draw on vidoe to remove the specific place	and reaplace with blurred image 
+and can save and download logic repeat same.
+
+* if the user click the tools button after login ,then they asked to upload the video from file and 
+after complete upload of the video then they see these tools trim ,convertorr,watermatk remover and speed slower and remainding donwlaod and
+process logic repeat same.
+
+ADMIN LOGIC :
+	when admin type the /admin route to the website name so it goes to admin dashboard .
+* it show me the buttons in navibar at top with buttons namely ,
+	1. show registered users : when i click  this button it show me the all registered name with time and date when they first registered and also it has back to admin dashboard ,download log as exccel and  logout button.
+	2.view download history log : when i click this button it show me the username , and tool what they used and downloaded time for that video if user download the 
+video the as original video then tools show none.
+	3.download log as excel(use this in download the table shown below the navibar)  
+	4.logout buttons 
+	5. below navibar it shown me the table with username , login and logout time then this can be donwloaded by clicking the download log button
+ in navibar this is admin logic
+
+notes: 1.ui i need as the instagram with blue buttons
+	2. whenever the process is occur in this project , then it should  show loading animation .	
